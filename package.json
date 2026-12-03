@@ -88,5 +88,8 @@
     "extraResources": [],
     "asar": true,
     "afterPack": "dev/sign-adhoc.cjs"
+  },
+  "overrides": {
+    "tar": "^8.1.1"
   }
 }
