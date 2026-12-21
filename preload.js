@@ -15,6 +15,7 @@ contextBridge.exposeInMainWorld('api', {
 
   // Run (force: skip date check; dryRun: skip upload/copy)
   runShow:        (id, force, dryRun) => ipcRenderer.invoke('run-show', id, force, dryRun),
+  retryFtp:       (id) => ipcRenderer.invoke('retry-ftp', id),
   getRunStatus:   (id) => ipcRenderer.invoke('get-run-status', id),
 
   // Logs

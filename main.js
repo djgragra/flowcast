@@ -301,6 +301,76 @@ function logLine(showId, line) {
   if (mainWindow) mainWindow.webContents.send('log-line', { id: showId, line: msg });
 }
 
+// Uploads a produced file (and its .mrp marker file first, if any). Returns 'ok' or 'error'.
+async function uploadProduction(show, file, markerFile, logFn, settings) {
+  logFn(mt('log.ftp_start'));
+  const ftpTimeoutMs = ((settings.ftpTimeout || 30) * 1000);
+  // The marker file (.mrp) goes first: the platform may pick the audio up as soon as it arrives
+  let ftpOk = true;
+  if (markerFile) {
+    const mR = await ftpClient.upload(show.ftp, markerFile, logFn, ftpTimeoutMs);
+    if (!mR.success) { ftpOk = false; logFn(mt('log.ftp_failed', { error: mR.error })); }
+  }
+  const ftpR = await ftpClient.upload(show.ftp, file, logFn, ftpTimeoutMs);
+  if (!ftpR.success) logFn(mt('log.ftp_failed', { error: ftpR.error }));
+  return (ftpR.success && ftpOk) ? 'ok' : 'error';
+}
+
+// The "podcast" folder of a show holds only the last file that was produced (and its .mrp)
+function lastProducedFiles(show) {
+  const podDir = path.join(store.getShowWorkDir(show), 'podcast');
+  let names = [];
+  try { names = fs.readdirSync(podDir); } catch(_) {}
+  const audio = names
+    .filter(n => !/\.mrp$/i.test(n))
+    .map(n => ({ n, m: fs.statSync(path.join(podDir, n)).mtimeMs }))
+    .sort((a, b) => b.m - a.m)[0];
+  if (!audio) return null;
+  const mrp = audio.n.replace(/\.[^.]+$/, '.mrp');
+  return {
+    file: path.join(podDir, audio.n), filename: audio.n,
+    markerFile: names.includes(mrp) ? path.join(podDir, mrp) : null
+  };
+}
+
+// Sends the last produced file to the FTP again, without producing anything (e.g. after a failed upload)
+async function retryFtp(showId) {
+  const show = store.getShow(showId);
+  if (!show) return { ok: false, reason: 'no-show' };
+  if (!(show.ftp && show.ftp.enabled && show.ftp.host)) return { ok: false, reason: 'no-ftp' };
+  if (_runStatus.get(showId) === 'running') return { ok: false, reason: 'busy' };
+  const last = lastProducedFiles(show);
+  if (!last) return { ok: false, reason: 'no-file' };
+
+  const logFn = line => logLine(showId, line);
+  notifyStatus(showId, 'running');
+  updateTrayMenu();
+  logFn(mt('log.ftp_retry_start', { file: last.filename }));
+  let ftpResult = 'error';
+  try {
+    ftpResult = await uploadProduction(show, last.file, last.markerFile, logFn, store.getSettings());
+  } catch(e) {
+    logFn(mt('log.ftp_failed', { error: maskSecrets(e.message, secretsInUse()) }));
+  }
+  const now = new Date().toISOString();
+  // Only the FTP result changes; the other results of the last production stay as they were
+  const details = { ...(show.lastDetails || { archive: 'skipped', local: 'skipped' }), ftp: ftpResult };
+  const updated = { ...show, lastResult: 'ok', lastDetails: details };
+  store.saveShow(updated);
+  let bytes = 0;
+  try { bytes = fs.statSync(last.file).size; } catch(_) {}
+  store.appendHistory(showId, { date: now, result: 'ok', filename: last.filename, details, retry: 'ftp', bytes: bytes || undefined });
+  notifyStatus(showId, 'ok');
+  updateTrayMenu();
+  if (mainWindow) mainWindow.webContents.send('show-updated', { id: showId, lastRun: show.lastRun, lastResult: 'ok', lastDetails: details });
+  logFn(mt(ftpResult === 'ok' ? 'log.ftp_retry_ok' : 'log.ftp_retry_failed'));
+  // The upload that was the problem now went through: if an alert had gone out, say it is back to normal
+  if (ftpResult === 'ok' && !Object.values(details).includes('error')) {
+    alerter.recovered(updated).catch(e => store.appendLog('_system', `Recovery alert failed: ${maskSecrets(e.message, secretsInUse())}`, 'warn'));
+  }
+  return { ok: ftpResult === 'ok', reason: ftpResult === 'ok' ? null : 'upload-failed', file: last.filename };
+}
+
 async function runShow(showId, force = false, dryRun = false) {
   const show = store.getShow(showId);
   if (!show) return;
@@ -330,17 +400,7 @@ async function runShow(showId, force = false, dryRun = false) {
 
     let ftpResult = 'skipped';
     if (result.action === 'produced' && !dryRun && show.ftp && show.ftp.enabled && show.ftp.host) {
-      logFn(mt('log.ftp_start'));
-      const ftpTimeoutMs = ((settings.ftpTimeout || 30) * 1000);
-      // The marker file (.mrp) goes first: the platform may pick the audio up as soon as it arrives
-      let ftpOk = true;
-      if (result.markerFile) {
-        const mR = await ftpClient.upload(show.ftp, result.markerFile, logFn, ftpTimeoutMs);
-        if (!mR.success) { ftpOk = false; logFn(mt('log.ftp_failed', { error: mR.error })); }
-      }
-      const ftpR = await ftpClient.upload(show.ftp, result.file, logFn, ftpTimeoutMs);
-      ftpResult = (ftpR.success && ftpOk) ? 'ok' : 'error';
-      if (!ftpR.success) logFn(mt('log.ftp_failed', { error: ftpR.error }));
+      ftpResult = await uploadProduction(show, result.file, result.markerFile, logFn, settings);
     } else if (dryRun && show.ftp && show.ftp.enabled) {
       logFn(mt('log.dry_ftp'));
     }
@@ -617,6 +677,7 @@ ipcMain.handle('run-show', (_, id, force, dryRun) => {
   runShow(id, force === true, dryRun === true);
   return true;
 });
+ipcMain.handle('retry-ftp', (_, id) => retryFtp(id));
 ipcMain.handle('get-run-status', (_, id) => _runStatus.get(id) || 'idle');
 
 ipcMain.handle('get-log',   (_, id) => store.readLog(id));

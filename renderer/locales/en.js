@@ -74,6 +74,12 @@ window.LOCALES.en = {
   'btn.force.title':    'Run ignoring date check',
   'btn.dry_run':        '🧪 Dry Run',
   'btn.dry_run.title':  'Dry run: process audio but do NOT upload/copy',
+  'btn.retry_ftp':       "📤 Re-upload last file",
+  'btn.retry_ftp.title': "Send the last produced file to the FTP again, without producing anything",
+  'retry_ftp.no-ftp':    "This show has no FTP upload enabled.",
+  'retry_ftp.no-file':   "There is no produced file to send yet.",
+  'retry_ftp.busy':      "An operation is already running for this show.",
+  'retry_ftp.no-show':   "The show no longer exists.",
 
   // ── Tabs ─────────────────────────────────────────────────────────────────────
   'tab.general':   'General',

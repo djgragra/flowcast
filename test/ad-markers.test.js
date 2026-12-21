@@ -177,6 +177,9 @@ test('production: Blubrry with a non-MP3 output is refused with a clear log and 
 
 test('production: the marker file goes to FTP before the audio, and a failed upload of either is an FTP error', () => {
   const main = read('main.js');
-  assert.ok(main.indexOf('result.markerFile, logFn') < main.indexOf('result.file, logFn'));
+  // one shared upload step (used by the production and by "re-upload last file"): the .mrp goes first
+  assert.ok(main.indexOf('ftpClient.upload(show.ftp, markerFile') < main.indexOf('ftpClient.upload(show.ftp, file'));
+  assert.match(main, /uploadProduction\(show, result\.file, result\.markerFile/);
+  assert.match(main, /uploadProduction\(show, last\.file, last\.markerFile/);
   assert.match(main, /markers: result\.markersResult/);
 });
