@@ -114,6 +114,7 @@ y entrega el resultado por FTP, en una carpeta local y en un archivo — con hor
 <li><strong>▶ Ejecutar ahora</strong>: ejecución normal, con la comprobación de actualización de las fuentes.</li>
 <li><strong>⚡ Forzar</strong>: ignora la comprobación de actualización y produce siempre.</li>
 <li><strong>🧪 Prueba</strong>: procesa el audio pero no sube, no copia ni archiva, y no actualiza la fecha de comprobación. Ideal para probar un programa nuevo.</li>
+<li><strong>📤 Resubir último archivo</strong>: si la producción fue bien pero la subida FTP falló, vuelve a enviar al FTP el último archivo producido (y su <code>.mrp</code>, si lo hay), sin producir nada. Se actualiza el resultado FTP de la última ejecución; si ahora todo está bien, sale el aviso de «vuelta a la normalidad».</li>
 </ul>
 <p>Los programas en modo <em>Manual</em> nunca se inician solos, pero se pueden ejecutar con los tres botones. Los programas activados y con horario también se pueden iniciar desde el menú de la bandeja.</p>
 <h3>Qué ocurre durante una ejecución</h3>

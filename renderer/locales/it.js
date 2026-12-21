@@ -70,6 +70,12 @@ window.LOCALES.it = {
   'btn.force.title':   'Esegui ignorando controllo data',
   'btn.dry_run':       '🧪 Dry Run',
   'btn.dry_run.title': 'Dry run: elabora il file audio ma NON carica/copia',
+  'btn.retry_ftp':       "📤 Ricarica ultimo file",
+  'btn.retry_ftp.title': "Rimanda all'FTP l'ultimo file prodotto, senza rifare la produzione",
+  'retry_ftp.no-ftp':    "Questo show non ha l'upload FTP attivo.",
+  'retry_ftp.no-file':   "Non c'è ancora nessun file prodotto da inviare.",
+  'retry_ftp.busy':      "Per questo show c'è già un'operazione in corso.",
+  'retry_ftp.no-show':   "Lo show non esiste più.",
 
   'tab.general':   'Generale',
   'tab.sources':   'Sorgenti Audio',

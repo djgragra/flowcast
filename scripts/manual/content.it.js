@@ -114,6 +114,7 @@ e consegna il risultato via FTP, in una cartella locale e in archivio — second
 <li><strong>▶ Esegui ora</strong>: esecuzione normale, con il controllo di aggiornamento delle sorgenti.</li>
 <li><strong>⚡ Forza</strong>: ignora il controllo e produce sempre.</li>
 <li><strong>🧪 Dry Run</strong>: elabora l'audio ma non carica, non copia e non archivia, e non aggiorna la data di controllo. Ideale per provare uno show nuovo.</li>
+<li><strong>📤 Ricarica ultimo file</strong>: se la produzione è andata bene ma l'upload FTP è fallito, rimanda all'FTP l'ultimo file prodotto (e il suo <code>.mrp</code>, se c'è), senza rifare la produzione. L'esito FTP dell'ultima esecuzione viene aggiornato; se ora è tutto a posto parte l'avviso «tornato alla normalità».</li>
 </ul>
 <p>Gli show in modalità <em>Manuale</em> non partono mai da soli, ma si possono eseguire con tutti e tre i pulsanti. Gli show pianificati attivi si possono avviare anche dal menu della tray.</p>
 <h3>Cosa succede durante un'esecuzione</h3>

@@ -70,6 +70,12 @@ window.LOCALES.es = {
   'btn.force.title':   'Ejecutar ignorando verificación de fecha',
   'btn.dry_run':       '🧪 Prueba',
   'btn.dry_run.title': 'Prueba: procesa el audio pero NO sube/copia',
+  'btn.retry_ftp':       "📤 Resubir último archivo",
+  'btn.retry_ftp.title': "Reenvía al FTP el último archivo producido, sin volver a producir",
+  'retry_ftp.no-ftp':    "Este show no tiene la subida FTP activada.",
+  'retry_ftp.no-file':   "Todavía no hay ningún archivo producido para enviar.",
+  'retry_ftp.busy':      "Ya hay una operación en curso para este show.",
+  'retry_ftp.no-show':   "El show ya no existe.",
 
   'tab.general':   'General',
   'tab.sources':   'Fuentes de Audio',

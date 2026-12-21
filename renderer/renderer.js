@@ -1816,6 +1816,12 @@ document.getElementById('btn-run-now').addEventListener('click',   () => { if (_
 document.getElementById('btn-force-run').addEventListener('click', () => { if (_activeShowId) api.runShow(_activeShowId, true,  false); });
 document.getElementById('btn-dry-run').addEventListener('click',   () => { if (_activeShowId) api.runShow(_activeShowId, false, true);  });
 
+document.getElementById('btn-retry-ftp').addEventListener('click', async () => {
+  if (!_activeShowId) return;
+  const r = await api.retryFtp(_activeShowId);
+  if (r && !r.ok && r.reason && r.reason !== 'upload-failed') alert(t('retry_ftp.' + r.reason));
+});
+
 document.getElementById('f-name').addEventListener('input', function() {
   document.getElementById('show-title').textContent = this.value || t('show.new');
 });

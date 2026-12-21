@@ -28,6 +28,7 @@ Tool page: https://onairgarage.com/tools/flowcast/
 - **Recovery alert**: after an error or a "source not updated" alert, the first production that completes correctly sends one "back to normal" message (also after a restart: what was announced is remembered in `alert-state.json`, together with the "not updated" count and the new-version notice)
 - **Summary** (off by default): what every show did in the last 24 hours (every day) or 7 days (every Monday), at the times you choose, always or only when something needs attention, on email and Telegram; *Send now* to try it (Settings → Alerts)
 - **New version notice** on desktop, Telegram and email, once per version (Settings → Updates; needs Telegram or email switched on)
+- **Re-upload last file**: if the FTP upload failed but the production was fine, the button *📤 Re-upload last file* in the show sends the last produced file (and its `.mrp`) again, without producing anything; the result replaces the FTP result of the last run
 - **Dry run** to test a show without uploading or copying anything
 - Tray icon with quick-run menu, configurable close behaviour, start at login
 - Configuration export and import (backup / migration), the same file in every OnAir Garage app (`flowcast-backup-YYYY-MM-DD.json`); the export has a box *Include passwords and tokens*, off by default
