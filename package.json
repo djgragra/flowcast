@@ -1,6 +1,6 @@
 {
   "name": "flowcast",
-  "version": "26.11.1",
+  "version": "26.12.1",
   "description": "Automated production and delivery of radio shows and audio programs: FFmpeg conversion, FTP upload, scheduling and email alerts.",
   "author": "Graziano Melzi <hello@onairgarage.com> (https://onairgarage.com)",
   "homepage": "https://onairgarage.com/tools/flowcast/",

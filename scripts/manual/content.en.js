@@ -114,6 +114,7 @@ and delivers the result by FTP, to a local folder and to an archive — on a sch
 <li><strong>▶ Run now</strong>: normal run, with the source update check.</li>
 <li><strong>⚡ Force</strong>: ignores the update check and always produces.</li>
 <li><strong>🧪 Dry Run</strong>: processes the audio but does not upload, copy or archive, and does not update the check date. Ideal to test a new show.</li>
+<li><strong>📤 Re-upload last file</strong>: if the production was fine but the FTP upload failed, sends the last produced file (and its <code>.mrp</code>, if any) to the FTP again, without producing anything. The FTP result of the last run is updated; if everything is now fine, the “back to normal” alert goes out.</li>
 </ul>
 <p>Shows in <em>Manual</em> mode never start on their own, but can be run with all three buttons. Enabled scheduled shows can also be started from the tray menu.</p>
 <h3>What happens during a run</h3>
