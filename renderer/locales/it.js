@@ -549,6 +549,7 @@ window.LOCALES.it = {
   'set.inst.label': 'Nome di questa installazione (mostrato negli avvisi)',
   'set.inst.note': 'Vuoto = il nome di questo computer. Ogni avviso comincia con [FlowCast · nome]: con più PC si capisce quale ha scritto.',
   'set.awake.label': 'Tieni sveglio questo PC mentre FlowCast è in esecuzione',
+  'set.close_hint.label': "Quando chiudo la finestra, avvisami che l'app resta attiva nella tray",
   'set.desktop.title': 'Notifiche sul desktop',
   'set.desktop.label': 'Mostra un avviso su questo PC quando uno show viene prodotto o fallisce',
   'set.on_recovery.label': 'Avvisa quando torna a funzionare',

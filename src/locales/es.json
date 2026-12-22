@@ -8,6 +8,7 @@
   "tray.quit": "Salir",
   "tray.minimized": "El programa sigue ejecutándose en la bandeja del sistema.",
   "tray.minimized_detail": "El icono aparece en el área de notificaciones abajo a la derecha.\n\n• Doble clic en el icono → reabrir ventana\n• Clic derecho → Salir → cerrar completamente",
+  "tray.dont_show": "No volver a mostrar este mensaje",
   "notif.dryrun": "🧪 Prueba completada (sin subida realizada)",
   "notif.partial_err": "⚠ Producción OK pero una operación falló (FTP/Local/Archivo)",
   "notif.ok": "✓ Producción y distribución completadas",

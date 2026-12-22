@@ -577,6 +577,7 @@ window.LOCALES.en = {
   'set.inst.label': 'Name of this installation (shown in alerts)',
   'set.inst.note': 'Empty = the name of this computer. Every alert starts with [FlowCast · name], so with several PCs you know which one wrote.',
   'set.awake.label': 'Keep this PC awake while FlowCast is running',
+  'set.close_hint.label': 'When I close the window, tell me that the app keeps running in the tray',
   'set.desktop.title': 'Desktop notifications',
   'set.desktop.label': 'Show a notice on this PC when a show is produced or fails',
   'set.on_recovery.label': 'Alert when it works again',

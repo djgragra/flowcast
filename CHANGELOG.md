@@ -2,6 +2,10 @@
 
 Versions use `YY.M.N`. Newest first.
 
+## 26.12.2 — 2026-12-22
+- **The "stays in the tray" box can be switched off.** When the window is closed into the tray the box now has a *Don't show this message again* tick; Settings → General brings it back.
+- Dependency updates: Electron 45.8.2, nodemailer 10.6.11.
+
 ## 26.12.1 — 2026-12-21
 - **Re-upload the last file to the FTP.** When the production went fine but the FTP upload failed, you no longer have to produce the show again: the new button **📤 Re-upload last file** (next to *Run now*) sends the last produced file, and its `.mrp` first if there is one, to the FTP of the show. Nothing is produced or copied; the FTP result of the last run is updated (card, history, log), and if everything is now fine the "Back to normal" alert goes out as usual.
 - Dependency updates: nodemailer 10.6.2 and Electron 45.5.0.
