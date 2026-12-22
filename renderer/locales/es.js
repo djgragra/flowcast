@@ -549,6 +549,7 @@ window.LOCALES.es = {
   'set.inst.label': 'Nombre de esta instalación (se muestra en las alertas)',
   'set.inst.note': 'Vacío = el nombre de este ordenador. Cada alerta empieza con [FlowCast · nombre]: con varios PC se sabe cuál escribió.',
   'set.awake.label': 'Mantener este PC despierto mientras FlowCast está en ejecución',
+  'set.close_hint.label': 'Al cerrar la ventana, avisarme de que la app sigue activa en la bandeja',
   'set.desktop.title': 'Notificaciones de escritorio',
   'set.desktop.label': 'Mostrar un aviso en este PC cuando un programa se produce o falla',
   'set.on_recovery.label': 'Avisar cuando vuelva a funcionar',

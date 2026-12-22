@@ -43,6 +43,7 @@ async function init() {
   api.getUpdateInfo().then(view => { if (view) showUpdateBanner(view); });
   initWhatsNew();
 
+  api.onSettingsChanged((s) => { _settings = s; });
   api.onShowStatus(({ id, status }) => { updateShowStatus(id, status); refreshRunning(); });
   api.onLogLine(({ id, line }) => { if (_activeShowId === id) appendLogLine(line); consoleAppend(id, line); });
   api.onShowTriggered(({ id }) => { if (_activeShowId === id) refreshLogOutput(id); });
@@ -1205,6 +1206,7 @@ function openSettings(section) {
   document.getElementById('s-autostart').checked     = !!_settings.autostart;
   document.getElementById('s-start-hidden').checked  = !!_settings.startHidden;
   document.getElementById('s-keep-awake').checked    = !!_settings.keepAwake;
+  document.getElementById('s-close-hint').checked    = _settings.closeHint !== false;
   document.getElementById('s-installation-name').value = _settings.installationName || '';
   api.getPlatform().then(p => { document.getElementById('s-installation-name').placeholder = p.hostname || ''; });
   document.getElementById('s-check-updates').checked = _settings.checkUpdates !== false;
@@ -1306,6 +1308,7 @@ async function saveSettings() {
     autostart:   document.getElementById('s-autostart').checked,
     startHidden: document.getElementById('s-start-hidden').checked,
     keepAwake:   document.getElementById('s-keep-awake').checked,
+    closeHint:   document.getElementById('s-close-hint').checked,
     installationName: document.getElementById('s-installation-name').value.trim(),
     checkUpdates:    document.getElementById('s-check-updates').checked,
     updateAlert:     document.getElementById('s-update-alert').checked,

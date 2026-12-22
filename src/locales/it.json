@@ -8,6 +8,7 @@
   "tray.quit": "Esci",
   "tray.minimized": "Il programma è ancora in esecuzione nella system tray.",
   "tray.minimized_detail": "L'icona appare nell'area notifiche in basso a destra.\n\n• Doppio click sull'icona → riapri finestra\n• Tasto destro sull'icona → Esci → chiudi completamente",
+  "tray.dont_show": "Non mostrare più questo messaggio",
   "notif.dryrun": "🧪 Dry run completato (nessun upload effettuato)",
   "notif.partial_err": "⚠ Produzione OK ma un'operazione ha fallito (FTP/Locale/Archivio)",
   "notif.ok": "✓ Produzione e distribuzione completata",

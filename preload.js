@@ -99,6 +99,7 @@ contextBridge.exposeInMainWorld('api', {
 
   // Events from main
   onLogLine:      (cb)  => ipcRenderer.on('log-line',     (_, d) => cb(d)),
+  onSettingsChanged: (cb) => ipcRenderer.on('settings-changed', (_, d) => cb(d)),
   onShowStatus:   (cb)  => ipcRenderer.on('show-status',  (_, d) => cb(d)),
   onShowTriggered:(cb)  => ipcRenderer.on('show-triggered',(_, d) => cb(d)),
   onShowUpdated:  (cb)  => ipcRenderer.on('show-updated', (_, d) => cb(d)),

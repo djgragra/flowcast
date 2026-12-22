@@ -13,6 +13,7 @@ const DEFAULTS = {
     autostart:   false,
     startHidden: false,
     keepAwake:   false,
+    closeHint:   true,             // the box shown when the window goes into the tray; its tick "Don't show again" turns this off
     checkUpdates:    true,
     updateAlert:     true,
     updateRepo:      'djgragra/flowcast',
@@ -116,6 +117,7 @@ function normalizeSettings(settings) {
   if (typeof settings.checkUpdates !== 'boolean') settings.checkUpdates = true;
   if (typeof settings.updateAlert !== 'boolean') settings.updateAlert = true;
   if (typeof settings.keepAwake !== 'boolean') settings.keepAwake = false;
+  if (typeof settings.closeHint !== 'boolean') settings.closeHint = true;
   settings.installationName = str(settings.installationName).trim().slice(0, 60);
   migrateNotifications(settings);
   normalizeDigest(settings);

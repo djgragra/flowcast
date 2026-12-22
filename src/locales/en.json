@@ -8,6 +8,7 @@
   "tray.quit": "Quit",
   "tray.minimized": "The program is still running in the system tray.",
   "tray.minimized_detail": "The icon appears in the notification area at the bottom right.\n\n• Double click the icon → reopen window\n• Right click the icon → Quit → close completely",
+  "tray.dont_show": "Don't show this message again",
   "notif.dryrun": "🧪 Dry run completed (no upload performed)",
   "notif.partial_err": "⚠ Production OK but an operation failed (FTP/Local/Archive)",
   "notif.ok": "✓ Production and distribution completed",

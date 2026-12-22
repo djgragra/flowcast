@@ -176,14 +176,23 @@ function createWindow() {
     if (behavior === 'tray') {
       e.preventDefault();
       mainWindow.hide();
-      dialog.showMessageBox({
-        type: 'info',
-        title: 'FlowCast',
-        message: mt('tray.minimized'),
-        detail: mt('tray.minimized_detail'),
-        buttons: ['OK'],
-        icon: makeTrayIcon()
-      }).catch(() => {});
+      // a box says so until the user ticks "Don't show again" (switch back on in Settings → General)
+      if (store.getSettings().closeHint !== false) {
+        dialog.showMessageBox({
+          type: 'info',
+          title: 'FlowCast',
+          message: mt('tray.minimized'),
+          detail: mt('tray.minimized_detail'),
+          buttons: ['OK'],
+          checkboxLabel: mt('tray.dont_show'),
+          checkboxChecked: false,
+          icon: makeTrayIcon()
+        }).then((r) => {
+          if (!r.checkboxChecked) return;
+          store.saveSettings({ closeHint: false });
+          if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('settings-changed', store.getSettings()); // the switch in Settings follows
+        }).catch(() => {});
+      }
     } else {
       app.isQuitting = true;
       // will close naturally
